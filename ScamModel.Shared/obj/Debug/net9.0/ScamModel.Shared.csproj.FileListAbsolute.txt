@@ -1,0 +1,12 @@
+D:\Mon Hoc\LapTrinhMang\CuoiKy\RealtimeChat\ScamModel.Shared\bin\Debug\net9.0\ScamModel.Shared.deps.json
+D:\Mon Hoc\LapTrinhMang\CuoiKy\RealtimeChat\ScamModel.Shared\bin\Debug\net9.0\ScamModel.Shared.dll
+D:\Mon Hoc\LapTrinhMang\CuoiKy\RealtimeChat\ScamModel.Shared\bin\Debug\net9.0\ScamModel.Shared.pdb
+D:\Mon Hoc\LapTrinhMang\CuoiKy\RealtimeChat\ScamModel.Shared\obj\Debug\net9.0\ScamModel.Shared.csproj.AssemblyReference.cache
+D:\Mon Hoc\LapTrinhMang\CuoiKy\RealtimeChat\ScamModel.Shared\obj\Debug\net9.0\ScamModel.Shared.GeneratedMSBuildEditorConfig.editorconfig
+D:\Mon Hoc\LapTrinhMang\CuoiKy\RealtimeChat\ScamModel.Shared\obj\Debug\net9.0\ScamModel.Shared.AssemblyInfoInputs.cache
+D:\Mon Hoc\LapTrinhMang\CuoiKy\RealtimeChat\ScamModel.Shared\obj\Debug\net9.0\ScamModel.Shared.AssemblyInfo.cs
+D:\Mon Hoc\LapTrinhMang\CuoiKy\RealtimeChat\ScamModel.Shared\obj\Debug\net9.0\ScamModel.Shared.csproj.CoreCompileInputs.cache
+D:\Mon Hoc\LapTrinhMang\CuoiKy\RealtimeChat\ScamModel.Shared\obj\Debug\net9.0\ScamModel.Shared.dll
+D:\Mon Hoc\LapTrinhMang\CuoiKy\RealtimeChat\ScamModel.Shared\obj\Debug\net9.0\refint\ScamModel.Shared.dll
+D:\Mon Hoc\LapTrinhMang\CuoiKy\RealtimeChat\ScamModel.Shared\obj\Debug\net9.0\ScamModel.Shared.pdb
+D:\Mon Hoc\LapTrinhMang\CuoiKy\RealtimeChat\ScamModel.Shared\obj\Debug\net9.0\ref\ScamModel.Shared.dll
