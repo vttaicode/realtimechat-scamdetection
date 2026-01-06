@@ -1,7 +1,6 @@
 # RealtimeChat
 
-Ứng dụng chat realtime với .NET 9 (SignalR) và web Vite + React.
-Giao diện đã Việt hóa theo phong cách Messenger/Zalo, giữ một số từ mượn phổ biến (Admin, Chat, Scam, Community).
+Đây là mô hình ứng dụng chat realtime với .NET 9 (SignalR) và web Vite + React
 
 ## Tính năng
 - Chat realtime (SignalR) và hiển thị trạng thái online.
@@ -23,7 +22,9 @@ docker compose up -d
 
 2) Chạy API:
 ```
-dotnet run --project Chat.Api --launch-profile http
+
+cd Chat.Api
+dotnet run 
 ```
 
 3) Chạy web:
@@ -98,3 +99,51 @@ docker compose down -v
 docker compose up -d
 ```
 - Nếu `dotnet build` bị lock file, dừng API rồi build lại.
+
+
+# Đánh giá kết quả.
+
+Sau khi cài đặt thành công, thì chúng ta sẽ khơi động chương trình như các lệnh ở trên.
+
+## Giao diện đăng kí.
+
+![Register](assets/register.png)
+
+## Giao diện đăng nhập
+
+![Login](assets/login.png)
+
+Người dùng nhập vào tài khoản, mật khẩu của mình sau khi đăng kí.
+
+## Tài khoản admin.
+Email: admin@local
+Mật khẩu: Admin@12345
+
+### Giao diện Dashboard
+![Dashboard1](assets/dashboard-admin1.png)
+![Dashboard2](assets/dashboard-admin2.png)
+
+### Chức năng quản lý người dùng
+![hi](assets/user-management.png)
+
+### Người dùng gửi báo tin nhắn
+![content-report](assets/content-report.png)
+
+### Danh sách gửi khiếu nại
+![complaints-admin](assets/complaints-admin.png)
+
+
+## Tài khoản user thường.
+![user](assets/pic1.png)
+Sau khi đăng nhập, người dùng vào giao diện nhắn tin.
+Có hiển thị phòng chung và danh sách người dùng khác, kèm hiển thị trạng thái hoạt động của những người khác.
+Người dùng có thể nhắn chung hoặc nhắn riêng.
+
+### Khi người dùng gửi tin nhắn lừa đảo.
+![scam](assets/scam-text-sender.png)
+
+### Người khác nhận được.
+![scam](assets/scam-text-receiver.png)
+
+### Khi tài khoản người dùng bị ban thì có thể khiếu nại
+![complaints](assets/ban-account.png)
