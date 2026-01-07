@@ -29,6 +29,7 @@ export default function Login() {
       <div className="card">
         <h1>Đăng nhập</h1>
         <p className="muted">Đăng nhập để tiếp tục.</p>
+        <p className="muted">(Admin: admin@local / Admin@12345)</p>
         <form onSubmit={handleSubmit} className="form">
           <label>
             Email

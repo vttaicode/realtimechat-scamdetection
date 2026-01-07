@@ -175,6 +175,23 @@ export type AdminAppeal = {
   bannedUntilUtc?: string | null;
 };
 
+export type AdminReport = {
+  id: string;
+  messageId: string;
+  conversationId: string;
+  reporterId: string;
+  reporterDisplayName: string;
+  reporterEmail: string;
+  senderId: string;
+  senderDisplayName: string;
+  senderEmail: string;
+  content: string;
+  imageUrl?: string | null;
+  createdAt: string;
+  messageCreatedAt: string;
+  decision: number;
+};
+
 export type BanUserRequest = {
   durationMinutes?: number;
   isPermanent: boolean;
@@ -273,6 +290,23 @@ export function getAdminAppeals() {
   return apiFetch<AdminAppeal[]>("/api/admin/appeals");
 }
 
+export function getAdminReports() {
+  return apiFetch<AdminReport[]>("/api/admin/reports");
+}
+
+export function banReport(reportId: string, payload: BanUserRequest) {
+  return apiFetch<void>(`/api/admin/reports/${reportId}/ban`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function dismissReport(reportId: string) {
+  return apiFetch<void>(`/api/admin/reports/${reportId}/dismiss`, {
+    method: "POST",
+  });
+}
+
 export function approveAppeal(appealId: string, note?: string) {
   return apiFetch<void>(`/api/admin/appeals/${appealId}/approve`, {
     method: "POST",
@@ -295,6 +329,13 @@ export function submitAppeal(reason: string) {
   return apiFetch<void>("/api/appeals", {
     method: "POST",
     body: JSON.stringify({ reason }),
+  });
+}
+
+export function reportMessage(messageId: string) {
+  return apiFetch<void>("/api/reports", {
+    method: "POST",
+    body: JSON.stringify({ messageId }),
   });
 }
 

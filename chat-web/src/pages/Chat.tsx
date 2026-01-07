@@ -7,6 +7,7 @@ import {
   getUsers,
   uploadImage,
   sendMessage,
+  reportMessage,
   submitAppeal,
   isAdminSession,
   startDirectConversation,
@@ -31,6 +32,7 @@ export default function Chat() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [loading, setLoading] = useState(false);
   const [messageText, setMessageText] = useState("");
   const [accountStatus, setAccountStatus] = useState<AccountStatus | null>(null);
@@ -38,6 +40,7 @@ export default function Chat() {
   const [appealSending, setAppealSending] = useState(false);
   const [imageUrl, setImageUrl] = useState<string | null>(null);
   const [imageUploading, setImageUploading] = useState(false);
+  const [reportingId, setReportingId] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const selectedRef = useRef<string | null>(null);
   const joinedRef = useRef<string | null>(null);
@@ -278,6 +281,28 @@ export default function Chat() {
     }
   }
 
+  async function handleReport(message: Message) {
+    if (message.senderId === currentUserId) {
+      return;
+    }
+    const confirmed = window.confirm("Báo cáo tin nhắn này cho Admin?");
+    if (!confirmed) {
+      return;
+    }
+
+    setError("");
+    setNotice("");
+    setReportingId(message.id);
+    try {
+      await reportMessage(message.id);
+      setNotice("Đã gửi báo cáo đến Admin.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Không thể gửi báo cáo.");
+    } finally {
+      setReportingId(null);
+    }
+  }
+
   function getConversationTitle(conversation: Conversation) {
     if (conversation.type !== 0) {
       if (conversation.name && conversation.name.toLowerCase() === "community") {
@@ -432,6 +457,16 @@ export default function Chat() {
                 {m.scamLabel === "Scam" && (
                   <span className="tag scam">Scam</span>
                 )}
+                {m.senderId !== currentUserId && (
+                  <button
+                    type="button"
+                    className="report-btn"
+                    onClick={() => handleReport(m)}
+                    disabled={reportingId === m.id}
+                  >
+                    {reportingId === m.id ? "Đang gửi..." : "Báo cáo"}
+                  </button>
+                )}
               </div>
             </div>
           ))}
@@ -490,6 +525,7 @@ export default function Chat() {
             </button>
           </div>
         )}
+        {notice && <div className="notice">{notice}</div>}
         {error && <div className="error">{error}</div>}
       </main>
     </div>

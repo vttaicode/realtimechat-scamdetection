@@ -83,3 +83,4 @@ D:\Mon Hoc\LapTrinhMang\CuoiKy\RealtimeChat\Chat.Api\bin\Debug\net9.0\Microsoft.
 D:\Mon Hoc\LapTrinhMang\CuoiKy\RealtimeChat\Chat.Api\bin\Debug\net9.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
 D:\Mon Hoc\LapTrinhMang\CuoiKy\RealtimeChat\Chat.Api\bin\Debug\net9.0\Npgsql.dll
 D:\Mon Hoc\LapTrinhMang\CuoiKy\RealtimeChat\Chat.Api\bin\Debug\net9.0\Npgsql.EntityFrameworkCore.PostgreSQL.dll
+D:\Mon Hoc\LapTrinhMang\CuoiKy\RealtimeChat\Chat.Api\obj\Debug\net9.0\Chat.Api.sourcelink.json

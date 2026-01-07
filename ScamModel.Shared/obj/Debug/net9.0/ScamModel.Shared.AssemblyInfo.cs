@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ScamModel.Shared")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3c6d4b8dc2d508cf692bca63f1a061ea57a60911")]
 [assembly: System.Reflection.AssemblyProductAttribute("ScamModel.Shared")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ScamModel.Shared")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

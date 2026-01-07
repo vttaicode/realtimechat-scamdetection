@@ -179,6 +179,134 @@ public class AdminController : ControllerBase
         return NoContent();
     }
 
+    [HttpGet("reports")]
+    public async Task<ActionResult<List<AdminReportDto>>> GetReports(CancellationToken ct)
+    {
+        var reports = await _db.MessageReports
+            .Include(r => r.Message)
+            .Include(r => r.Reporter)
+            .OrderByDescending(r => r.CreatedAt)
+            .ToListAsync(ct);
+
+        if (reports.Count == 0)
+        {
+            return new List<AdminReportDto>();
+        }
+
+        var senderIds = reports
+            .Select(r => r.Message.SenderId)
+            .Distinct()
+            .ToList();
+
+        var senders = await _db.Users
+            .Where(u => senderIds.Contains(u.Id))
+            .Select(u => new { u.Id, u.DisplayName, u.Email })
+            .ToListAsync(ct);
+
+        var senderMap = senders.ToDictionary(x => x.Id, x => x);
+
+        var result = reports.Select(r =>
+        {
+            senderMap.TryGetValue(r.Message.SenderId, out var sender);
+            var reporterName = string.IsNullOrWhiteSpace(r.Reporter.DisplayName)
+                ? r.Reporter.Email ?? r.ReporterId
+                : r.Reporter.DisplayName;
+            var senderName = sender is null
+                ? r.Message.SenderId
+                : string.IsNullOrWhiteSpace(sender.DisplayName)
+                    ? sender.Email ?? sender.Id
+                    : sender.DisplayName;
+
+            return new AdminReportDto
+            {
+                Id = r.Id,
+                MessageId = r.MessageId,
+                ConversationId = r.Message.ConversationId,
+                ReporterId = r.ReporterId,
+                ReporterDisplayName = reporterName,
+                ReporterEmail = r.Reporter.Email ?? "",
+                SenderId = r.Message.SenderId,
+                SenderDisplayName = senderName,
+                SenderEmail = sender?.Email ?? "",
+                Content = r.Message.Content,
+                ImageUrl = r.Message.ImageUrl,
+                CreatedAt = r.CreatedAt,
+                MessageCreatedAt = r.Message.CreatedAt,
+                Decision = r.Decision
+            };
+        }).ToList();
+
+        return result;
+    }
+
+    [HttpPost("reports/{id:guid}/ban")]
+    public async Task<IActionResult> BanFromReport(Guid id, BanUserDto dto, CancellationToken ct)
+    {
+        var report = await _db.MessageReports
+            .Include(r => r.Message)
+            .FirstOrDefaultAsync(r => r.Id == id, ct);
+        if (report is null)
+        {
+            return NotFound();
+        }
+
+        if (report.Decision != ReportDecision.Pending)
+        {
+            return BadRequest("Report is already resolved.");
+        }
+
+        var sender = await _db.Users.FirstOrDefaultAsync(u => u.Id == report.Message.SenderId, ct);
+        if (sender is null)
+        {
+            return NotFound("User not found.");
+        }
+
+        if (await _userManager.IsInRoleAsync(sender, "Admin"))
+        {
+            return BadRequest("Cannot ban admin users.");
+        }
+
+        if (!dto.IsPermanent)
+        {
+            if (!dto.DurationMinutes.HasValue || dto.DurationMinutes.Value <= 0)
+            {
+                return BadRequest("DurationMinutes must be greater than 0.");
+            }
+        }
+
+        var duration = dto.IsPermanent ? (TimeSpan?)null : TimeSpan.FromMinutes(dto.DurationMinutes!.Value);
+        await _banService.ApplyBanAsync(sender, dto.IsPermanent, duration, dto.Reason);
+
+        report.Decision = ReportDecision.Banned;
+        report.ReviewedAt = DateTime.UtcNow;
+        report.ReviewedById = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        await _db.SaveChangesAsync(ct);
+
+        return NoContent();
+    }
+
+    [HttpPost("reports/{id:guid}/dismiss")]
+    public async Task<IActionResult> DismissReport(Guid id, CancellationToken ct)
+    {
+        var report = await _db.MessageReports.FirstOrDefaultAsync(r => r.Id == id, ct);
+        if (report is null)
+        {
+            return NotFound();
+        }
+
+        if (report.Decision != ReportDecision.Pending)
+        {
+            return BadRequest("Report is already resolved.");
+        }
+
+        report.Decision = ReportDecision.Dismissed;
+        report.ReviewedAt = DateTime.UtcNow;
+        report.ReviewedById = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        await _db.SaveChangesAsync(ct);
+
+        return NoContent();
+    }
+
     [HttpGet("appeals")]
     public async Task<ActionResult<List<AdminAppealDto>>> GetAppeals(CancellationToken ct)
     {

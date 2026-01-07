@@ -10,6 +10,7 @@ public class AppDbContext : IdentityDbContext<AppUser>
     public DbSet<Message> Messages => Set<Message>();
     public DbSet<MessageScamAnalysis> MessageScamAnalyses => Set<MessageScamAnalysis>();
     public DbSet<BanAppeal> BanAppeals => Set<BanAppeal>();
+    public DbSet<MessageReport> MessageReports => Set<MessageReport>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -45,5 +46,26 @@ public class AppDbContext : IdentityDbContext<AppUser>
 
         builder.Entity<BanAppeal>()
             .HasIndex(a => new { a.UserId, a.Status });
+
+        builder.Entity<MessageReport>()
+            .HasOne(r => r.Message)
+            .WithMany()
+            .HasForeignKey(r => r.MessageId);
+
+        builder.Entity<MessageReport>()
+            .HasOne(r => r.Reporter)
+            .WithMany()
+            .HasForeignKey(r => r.ReporterId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.Entity<MessageReport>()
+            .HasOne(r => r.ReviewedBy)
+            .WithMany()
+            .HasForeignKey(r => r.ReviewedById)
+            .OnDelete(DeleteBehavior.SetNull);
+
+        builder.Entity<MessageReport>()
+            .HasIndex(r => new { r.ReporterId, r.MessageId })
+            .IsUnique();
     }
 }

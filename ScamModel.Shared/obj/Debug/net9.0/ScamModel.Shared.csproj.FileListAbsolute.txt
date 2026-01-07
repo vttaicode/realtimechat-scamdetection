@@ -10,3 +10,4 @@ D:\Mon Hoc\LapTrinhMang\CuoiKy\RealtimeChat\ScamModel.Shared\obj\Debug\net9.0\Sc
 D:\Mon Hoc\LapTrinhMang\CuoiKy\RealtimeChat\ScamModel.Shared\obj\Debug\net9.0\refint\ScamModel.Shared.dll
 D:\Mon Hoc\LapTrinhMang\CuoiKy\RealtimeChat\ScamModel.Shared\obj\Debug\net9.0\ScamModel.Shared.pdb
 D:\Mon Hoc\LapTrinhMang\CuoiKy\RealtimeChat\ScamModel.Shared\obj\Debug\net9.0\ref\ScamModel.Shared.dll
+D:\Mon Hoc\LapTrinhMang\CuoiKy\RealtimeChat\ScamModel.Shared\obj\Debug\net9.0\ScamModel.Shared.sourcelink.json
